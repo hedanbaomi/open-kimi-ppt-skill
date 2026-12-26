@@ -58,8 +58,8 @@ function unquoteYamlScalar(value) {
     }
   }
   if (text.startsWith("'")) {
-    const end = text.indexOf("'", 1);
-    if (end !== -1) return text.slice(1, end).replaceAll("''", "'");
+    const match = text.match(/^'((?:''|[^'])*)'/);
+    if (match) return match[1].replaceAll("''", "'");
   }
   return text.replace(/\s+#.*$/, "").trim();
 }

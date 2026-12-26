@@ -29,3 +29,12 @@ test("parses PPTD manifests and keeps file access inside the project", () => {
   assert.throws(() => normalizeRelativePath("/absolute/path"), /绝对路径/);
   assert.throws(() => assertWritableChangePath("deck", "media/image.png"), /仅允许编辑/);
 });
+
+test("preserves escaped apostrophes in single-quoted YAML titles and page paths", () => {
+  const manifest = `title: 'O''Brien''s #1' # comment
+pages:
+  - 'pages/O''Brien.page' # comment
+`;
+  assert.deepEqual(extractPagePaths(manifest), ["pages/O'Brien.page"]);
+  assert.equal(titleFromManifest(manifest, "fallback"), "O'Brien's #1");
+});
